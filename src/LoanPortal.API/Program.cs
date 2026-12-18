@@ -60,7 +60,15 @@ if (!app.Environment.IsDevelopment())
     app.UseHttpsRedirection();
 }
 
-if (app.Environment.IsDevelopment()) app.MapOpenApi().AllowAnonymous();
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi().AllowAnonymous();
+    app.UseSwaggerUI(o =>
+    {
+        o.SwaggerEndpoint("/openapi/v1.json", "Harbor Bank Loan Portal API v1");
+        o.RoutePrefix = "swagger";
+    });
+}
 
 // Optional: serve the built React app (npm run build:api copies it into wwwroot).
 app.UseDefaultFiles();
