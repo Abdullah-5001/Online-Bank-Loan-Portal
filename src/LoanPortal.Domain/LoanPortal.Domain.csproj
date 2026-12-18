@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>LoanPortal.Domain</RootNamespace>
+  </PropertyGroup>
+
+  <!-- The Domain layer has zero external dependencies by design (Clean Architecture). -->
+
+</Project>

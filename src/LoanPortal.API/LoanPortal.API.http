@@ -1,0 +1,17 @@
+@api = http://localhost:5051/api/v1
+
+### Current KIBOR sheet (public)
+GET {{api}}/kibor/current
+
+### Product catalog with live KIBOR + spread pricing
+GET {{api}}/products
+
+### Login (sets the HttpOnly refresh cookie and returns an access token)
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@harborbank.pk", "password": "Admin@12345" }
+
+### Admin dashboard (paste the accessToken from the login response)
+GET {{api}}/dashboard/admin
+Authorization: Bearer <access-token>

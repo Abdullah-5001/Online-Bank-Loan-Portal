@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>LoanPortal.Application</RootNamespace>
+  </PropertyGroup>
+
+  <!-- Use cases depend only on the Domain and on abstractions (ports) defined here.
+       No EF Core, ASP.NET Core or crypto packages are referenced (Clean Architecture). -->
+  <ItemGroup>
+    <ProjectReference Include="..\LoanPortal.Domain\LoanPortal.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="LoanPortal.UnitTests" />
+  </ItemGroup>
+
+</Project>
