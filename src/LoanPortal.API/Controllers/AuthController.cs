@@ -9,7 +9,7 @@ namespace LoanPortal.API.Controllers;
 
 /// <summary>UC-01 / UC-02: registration, login, silent refresh and logout.</summary>
 [Route("api/v1/auth")]
-public sealed class AuthController(IAuthService auth, ICurrentUser currentUser) : ApiControllerBase
+public sealed class AuthController(IAuthService auth, ICurrentUser currentUser, IHostEnvironment environment) : ApiControllerBase
 {
     public const string RefreshCookie = "lp_rt";
 
@@ -82,7 +82,7 @@ public sealed class AuthController(IAuthService auth, ICurrentUser currentUser) 
     private CookieOptions CookieOptions(DateTime expires) => new()
     {
         HttpOnly = true,
-        Secure = Request.IsHttps,
+        Secure = Request.IsHttps || !environment.IsDevelopment(),
         SameSite = SameSiteMode.Strict,
         Path = "/api/v1/auth",
         Expires = expires,

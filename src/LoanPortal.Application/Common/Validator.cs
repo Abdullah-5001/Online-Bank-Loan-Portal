@@ -38,6 +38,7 @@ public sealed partial class Validator
 
     public Validator Password(string? value, string field = "password") =>
         Required(value, field, "Password", 128)
+        .Rule(value is null || System.Text.Encoding.UTF8.GetByteCount(value) <= 72, field, "Password must be at most 72 UTF-8 bytes.")
         .Rule(value is null || value.Length >= 8, field, "Password must be at least 8 characters.")
         .Rule(value is null || (value.Any(char.IsUpper) && value.Any(char.IsLower) && value.Any(char.IsDigit) && value.Any(c => !char.IsLetterOrDigit(c))),
             field, "Password must contain upper and lower case letters, a number and a symbol.");

@@ -41,6 +41,7 @@ internal sealed class RefreshTokenConfiguration : IEntityTypeConfiguration<Refre
         b.Property(x => x.TokenHash).HasMaxLength(64).IsRequired();
         b.Property(x => x.ReplacedByTokenHash).HasMaxLength(64);
         b.Property(x => x.CreatedByIp).HasMaxLength(45);
+        b.Property(x => x.RevokedAt).IsConcurrencyToken();
         b.HasIndex(x => x.TokenHash).IsUnique();
         b.HasIndex(x => new { x.UserId, x.RevokedAt });
     }

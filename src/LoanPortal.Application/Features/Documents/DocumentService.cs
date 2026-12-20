@@ -53,7 +53,7 @@ public sealed class DocumentService(
         }
         catch
         {
-            await storage.DeleteAsync(stored.StorageKey, ct); // no orphan encrypted files (Week 6, challenge 4)
+            await storage.DeleteAsync(stored.StorageKey, CancellationToken.None); // no orphan encrypted files (Week 6, challenge 4)
             throw;
         }
         return ApplicationMapper.ToDocument(doc);

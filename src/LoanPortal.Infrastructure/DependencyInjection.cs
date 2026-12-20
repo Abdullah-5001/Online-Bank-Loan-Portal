@@ -34,7 +34,7 @@ public static class DependencyInjection
         services.AddScoped<IDocumentRepository, DocumentRepository>();
         services.AddScoped<IPaymentRepository, PaymentRepository>();
 
-        services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("database");
+        services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("database", timeout: TimeSpan.FromSeconds(5));
         services.AddSecurityAndStorage(configuration, environment);
         services.AddScoped<SeedDataFactory>();
         services.AddScoped<IDatabaseInitializer, DatabaseInitializer>();
