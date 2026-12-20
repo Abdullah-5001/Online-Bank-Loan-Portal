@@ -140,7 +140,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
 .input-affix > span { padding: 0 11px; font-size: .74rem; font-weight: 750; letter-spacing: .04em; color: var(--muted); background: var(--surface-2); align-self: stretch; display: grid; place-items: center; border-right: 1px solid var(--line); }
 .input-affix input { border: 0 !important; box-shadow: none !important; font-variant-numeric: tabular-nums; }
 .input-affix-end .icon-btn { margin-right: 4px; }
-.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+.form-grid { display: grid; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
 .form-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .span-2 { grid-column: span 2; }
 .span-3 { grid-column: 1 / -1; }

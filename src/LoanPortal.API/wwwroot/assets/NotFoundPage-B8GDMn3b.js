@@ -1,0 +1,1 @@
+import{G as e}from"./index-C428DEh7.js";import{_ as t,i as n}from"./ui-BZTFt_zy.js";var r=t();function i(){return(0,r.jsx)(`div`,{className:`wrap section`,children:(0,r.jsx)(n,{title:`Page not found`,text:`The page you are looking for does not exist or has moved.`,action:(0,r.jsx)(e,{to:`/`,className:`btn btn-primary`,children:`Go home`})})})}export{i as default};
